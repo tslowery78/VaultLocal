@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultLocal | Offline Net Worth</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>VaultLocal</h1>
+            <button id="toggle-privacy" aria-label="Toggle Privacy Mode">👁️</button>
+        </header>
+
+        <div class="summary-card">
+            <h2>Net Worth</h2>
+            <div class="amount" id="net-worth">$0.00</div>
+            <div class="breakdown">
+                <div class="asset-total">Assets: <span id="total-assets">$0.00</span></div>
+                <div class="liability-total">Liabilities: <span id="total-liabilities">$0.00</span></div>
+            </div>
+        </div>
+
+        <div class="lists">
+            <div class="list-section">
+                <div class="section-header">
+                    <h3>Assets</h3>
+                    <button class="add-btn" onclick="openModal('asset')">+</button>
+                </div>
+                <ul id="assets-list" class="item-list"></ul>
+            </div>
+
+            <div class="list-section">
+                <div class="section-header">
+                    <h3>Liabilities</h3>
+                    <button class="add-btn" onclick="openModal('liability')">+</button>
+                </div>
+                <ul id="liabilities-list" class="item-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Add Item</h3>
+            <form id="item-form">
+                <input type="hidden" id="item-type">
+                <div class="form-group">
+                    <label for="item-name">Name</label>
+                    <input type="text" id="item-name" required placeholder="e.g. Savings, Car Loan">
+                </div>
+                <div class="form-group">
+                    <label for="item-value">Value ($)</label>
+                    <input type="number" id="item-value" step="0.01" required placeholder="0.00">
+                </div>
+                <button type="submit" class="submit-btn">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
